@@ -7,6 +7,8 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using ERPSystem.Identity.Entities;
+using ERPSystem.Application.Abstractions;
+using ERPSystem.Identity.Services;
 
 namespace ERPSystem.Identity
 {
@@ -19,7 +21,7 @@ namespace ERPSystem.Identity
                 config.GetConnectionString("IdentityConnections"),
                 sql => sql.MigrationsAssembly(typeof(AppIdentityDbContext).Assembly.FullName)));
 
-            /*services.AddIdentityCore<ApplicationUser>(options =>
+            services.AddIdentityCore<ApplicationUser>(options =>
             {
                 options.Password.RequiredLength = 8;
                 options.Password.RequireNonAlphanumeric = false;
@@ -28,19 +30,27 @@ namespace ERPSystem.Identity
             })
                 .AddRoles<ApplicationRole>()
                 .AddEntityFrameworkStores<AppIdentityDbContext>()
-                .AddDefaultTokenProviders();*/
+                .AddDefaultTokenProviders();
 
-            var identityBuilder = services.AddIdentityCore<ApplicationUser>(options =>
+            /*var identityBuilder = services.AddIdentityCore<ApplicationUser>(options =>
             {
                 options.Password.RequiredLength = 8;
                 options.Password.RequireNonAlphanumeric = false;
                 options.Lockout.MaxFailedAccessAttempts = 5;
                 options.User.RequireUniqueEmail = true;
-            });
-            identityBuilder = identityBuilder.AddRoles<ApplicationRole>();
+            });*/
+            /*identityBuilder = identityBuilder.AddRoles<ApplicationRole>();
             identityBuilder = identityBuilder.AddEntityFrameworkStores<AppIdentityDbContext>();
-            identityBuilder = identityBuilder.AddDefaultTokenProviders();
+            identityBuilder = identityBuilder.AddDefaultTokenProviders();*/
 
+            services.AddHttpContextAccessor();
+            services.AddScoped<ICurrentUserService, CurrentUserService>();
+
+            services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/Account/Login";
+                options.AccessDeniedPath = "/Account/AccessDenied";
+            });
 
             return services;
         }
