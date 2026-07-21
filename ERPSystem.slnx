@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="ERPSystem.Application/ERPSystem.Application.csproj" />
+    <Project Path="ERPSystem.Domain/ERPSystem.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="ERPSystem.Identity/ERPSystem.Identity.csproj" />
+    <Project Path="ERPSystem.Infrastructure/ERPSystem.Infrastructure.csproj" />
+    <Project Path="ERPSystem.Persistence/ERPSystem.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/Modules/" />
+  <Folder Name="/SuperAdmin/">
+    <Project Path="ERPSystem.SuperAdmin.Presentation/ERPSystem.SuperAdmin.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/Web/">
+    <Project Path="ERPSystem.Web/ERPSystem.Web.csproj" />
+  </Folder>
+</Solution>
