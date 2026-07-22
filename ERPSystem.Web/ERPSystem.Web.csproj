@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ERPSystem.Infrastructure\ERPSystem.Infrastructure.csproj" />
+    <ProjectReference Include="..\ERPSystem.Modules.HRM.Presentation\ERPSystem.Modules.HRM.Presentation.csproj" />
     <ProjectReference Include="..\ERPSystem.SuperAdmin.Presentation\ERPSystem.SuperAdmin.Presentation.csproj" />
   </ItemGroup>
 

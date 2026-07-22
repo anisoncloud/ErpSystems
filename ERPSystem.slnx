@@ -9,6 +9,12 @@
     <Project Path="ERPSystem.Persistence/ERPSystem.Persistence.csproj" />
   </Folder>
   <Folder Name="/Modules/" />
+  <Folder Name="/Modules/HRM/">
+    <Project Path="ERPSystem.Modules.HRM.Application/ERPSystem.Modules.HRM.Application.csproj" Id="e503f885-43a9-4f10-9389-01994621e1de" />
+    <Project Path="ERPSystem.Modules.HRM.Domain/ERPSystem.Modules.HRM.Domain.csproj" Id="5a3e3759-56a5-4c52-8684-af39591aed8f" />
+    <Project Path="ERPSystem.Modules.HRM.Infrastructure/ERPSystem.Modules.HRM.Infrastructure.csproj" Id="11d681a1-2106-4570-b35d-6a6c724702cc" />
+    <Project Path="ERPSystem.Modules.HRM.Presentation/ERPSystem.Modules.HRM.Presentation.csproj" Id="eb5e4f41-5f2d-4a49-8e08-e145803e7041" />
+  </Folder>
   <Folder Name="/SuperAdmin/">
     <Project Path="ERPSystem.SuperAdmin.Presentation/ERPSystem.SuperAdmin.Presentation.csproj" />
   </Folder>

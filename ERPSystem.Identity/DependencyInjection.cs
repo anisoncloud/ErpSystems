@@ -18,7 +18,7 @@ namespace ERPSystem.Identity
         {
             services.AddDbContext<AppIdentityDbContext>(options =>
             options.UseSqlServer(
-                config.GetConnectionString("IdentityConnections"),
+                config.GetConnectionString("ErpSystemIdentityConn"),
                 sql => sql.MigrationsAssembly(typeof(AppIdentityDbContext).Assembly.FullName)));
 
             services.AddIdentityCore<ApplicationUser>(options =>
